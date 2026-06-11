@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "cat-empty": "/components/cat-empty/cat-empty"
+  },
+  "navigationBarTitleText": "我的"
+}

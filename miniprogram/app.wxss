@@ -1,0 +1,350 @@
+/* ===== 猫主题 Organic v4 全局样式 ===== */
+
+/*
+ * Organic 自然风 — 砂岩底 + 陶土主色 + 鼠尾草辅色
+ * 背景 #EDE4D3 | 主色 #C67B4B | 辅色 #8DA08B | 文字 #3D3228 | 辅文字 #8B7B6B
+ * 阴影 rgba(139,115,85,...) | 圆角 32rpx(卡片) 48rpx(按钮) 40rpx(标签)
+ * 过渡 400ms ease | 呼吸感微交互
+ */
+
+page {
+  /* === 主色调 === */
+  --primary: #C67B4B;
+  --primary-dark: #A0603A;
+  --primary-light: #E8C9B0;
+  --secondary: #8DA08B;
+  --accent: #D4A853;
+
+  /* === 表面色 === */
+  --bg: #EDE4D3;
+  --card-bg: #F7F3EC;
+  --surface-light: #F2EDE4;
+
+  /* === 文字色 === */
+  --text: #3D3228;
+  --text-secondary: #8B7B6B;
+  --text-hint: #B8A898;
+
+  /* === 边框 === */
+  --border: #DDD5C8;
+  --border-light: #E8E1D5;
+
+  /* === 阴影（黏土基底）=== */
+  --shadow-sm: 0 4rpx 16rpx rgba(139, 115, 85, 0.06);
+  --shadow: 0 8rpx 24rpx rgba(139, 115, 85, 0.10);
+  --shadow-md: 0 8rpx 28rpx rgba(139, 115, 85, 0.15);
+  --shadow-lg: 0 12rpx 36rpx rgba(139, 115, 85, 0.20);
+
+  /* === 圆角 === */
+  --radius-sm: 16rpx;
+  --radius: 32rpx;
+  --radius-md: 40rpx;
+  --radius-lg: 48rpx;
+  --radius-xl: 56rpx;
+
+  /* === 动效 === */
+  --ease-organic: 400ms ease;
+
+  /* === 基础 === */
+  background-color: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC',
+               'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ===== 通用卡片 v4 ===== */
+.card-box {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: all var(--ease-organic);
+}
+
+.card-box:active {
+  transform: scale(0.98);
+  box-shadow: 0 10rpx 32rpx rgba(198, 123, 75, 0.18);
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: all var(--ease-organic);
+}
+
+.card:active {
+  transform: scale(0.98);
+  box-shadow: 0 10rpx 32rpx rgba(198, 123, 75, 0.18);
+}
+
+/* ===== 主按钮 (Solid) v4 ===== */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: none;
+  transition: all var(--ease-organic);
+}
+
+.btn-primary:active {
+  opacity: 0.85;
+  transform: scale(0.97);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-primary-sm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72rpx;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: bold;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: none;
+  transition: all var(--ease-organic);
+  padding: 0 48rpx;
+}
+
+.btn-primary-sm:active {
+  opacity: 0.85;
+  transform: scale(0.97);
+  box-shadow: var(--shadow-md);
+}
+
+/* ===== 大 CTA 按钮 (Mega) v4 — "今天吃什么"专用 ===== */
+.btn-mega {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100rpx;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 38rpx;
+  font-weight: bold;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  border: none;
+  letter-spacing: 4rpx;
+  transition: all var(--ease-organic);
+}
+
+.btn-mega:active {
+  opacity: 0.88;
+  transform: scale(0.97);
+  box-shadow: 0 14rpx 40rpx rgba(198, 123, 75, 0.30);
+}
+
+/* ===== 描边按钮 (Outline) v4 ===== */
+.btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72rpx;
+  background: transparent;
+  color: var(--primary);
+  font-size: 28rpx;
+  border-radius: var(--radius-lg);
+  border: 2rpx solid var(--primary);
+  transition: all var(--ease-organic);
+}
+
+.btn-outline:active {
+  background: rgba(198, 123, 75, 0.08);
+}
+
+/* ===== 次按钮 v4 ===== */
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72rpx;
+  background: var(--card-bg);
+  color: var(--primary);
+  font-size: 28rpx;
+  border-radius: var(--radius-lg);
+  border: 2rpx solid var(--border);
+  transition: all var(--ease-organic);
+}
+
+.btn-secondary:active {
+  background: var(--surface-light);
+}
+
+/* ===== 页面容器 ===== */
+.page-container {
+  min-height: 100vh;
+  padding: 24rpx 32rpx;
+  padding-bottom: 140rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 分类标签 v4 — Organic 大地色 ===== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 10rpx 28rpx;
+  border-radius: var(--radius-md);
+  font-size: 24rpx;
+  border: 2rpx solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  margin-right: 16rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--ease-organic);
+}
+
+.tag.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+
+/* ===== 搜索栏 v4 ===== */
+.search-bar {
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 0 32rpx;
+  box-shadow: var(--shadow);
+  transition: all var(--ease-organic);
+}
+
+.search-bar input {
+  flex: 1;
+  font-size: 28rpx;
+  height: 100%;
+}
+
+.search-bar .search-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+  color: var(--text-secondary);
+}
+
+/* ===== 空状态 ===== */
+.empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-container .empty-emoji {
+  font-size: 120rpx;
+  margin-bottom: 32rpx;
+}
+
+.empty-container .empty-text {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+/* ===== 波纹点击反馈 ===== */
+.tap-active {
+  transition: all var(--ease-organic);
+}
+
+.tap-active:active {
+  transform: scale(0.95);
+}
+
+/* ===== 弹窗遮罩 ===== */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.modal-mask.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  width: 580rpx;
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: rgba(61, 50, 40, 0.35);
+  color: #FFFFFF;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== 表单输入框 v4 ===== */
+.form-input {
+  height: 88rpx;
+  background: var(--surface-light);
+  border-radius: var(--radius-sm);
+  padding: 0 28rpx;
+  font-size: 28rpx;
+  box-shadow: var(--shadow-sm);
+  box-sizing: border-box;
+  border: 2rpx solid transparent;
+  transition: all var(--ease-organic);
+}
+
+/* ===== 日期选择器胶囊 ===== */
+.date-picker-capsule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72rpx;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 0 32rpx;
+  transition: all var(--ease-organic);
+}
+
+.date-picker-capsule:active {
+  box-shadow: var(--shadow-md);
+}
+
+/* ===== 猫咪呼吸动画 ===== */
+@keyframes cat-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12rpx); }
+}

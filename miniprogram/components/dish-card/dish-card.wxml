@@ -1,0 +1,25 @@
+<!-- 菜品卡片组件 v4 — Organic 自然风 -->
+<view class="dish-card card" bindtap="onTap">
+  <!-- 图片占 2/3 -->
+  <image wx:if="{{image}}" class="dish-img" src="{{image}}" mode="aspectFill" />
+  <view wx:else class="dish-img-placeholder">
+    <text class="placeholder-icon">🍽️</text>
+  </view>
+
+  <!-- 底部信息区 -->
+  <view class="dish-body">
+    <text class="dish-name">{{name}}</text>
+    <view class="dish-bottom-row">
+      <text
+        class="dish-tag"
+        style="background:{{tagBgColor}};color:{{tagColor}};"
+      >{{categoryIcon}} {{categoryLabel}}</text>
+      <text class="dish-heart">🤍</text>
+    </view>
+  </view>
+
+  <!-- 加入按钮 -->
+  <view wx:if="{{showAddBtn}}" class="add-btn" catchtap="onAdd">
+    <text>🐾 加入菜单</text>
+  </view>
+</view>

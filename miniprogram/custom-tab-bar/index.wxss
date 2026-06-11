@@ -1,0 +1,62 @@
+/* ===== 自定义 TabBar v4 — Organic 自然风 ===== */
+
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: #F7F3EC;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 -4rpx 16rpx rgba(139, 115, 85, 0.08);
+  z-index: 999;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 100%;
+  padding-top: 10rpx;
+}
+
+/* 三角形指示器 */
+.tab-indicator {
+  width: 0;
+  height: 0;
+  border-left: 10rpx solid transparent;
+  border-right: 10rpx solid transparent;
+  border-bottom: 12rpx solid #C67B4B;
+  position: absolute;
+  top: -2rpx;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.tab-indicator.active {
+  opacity: 1;
+}
+
+/* 图标 */
+.tab-icon {
+  font-size: 36rpx;
+  margin-bottom: 2rpx;
+}
+
+/* 文字 */
+.tab-text {
+  font-size: 20rpx;
+  color: #8B7B6B;
+  transition: color 300ms ease;
+}
+
+.tab-text.active {
+  color: #C67B4B;
+  font-weight: 500;
+}

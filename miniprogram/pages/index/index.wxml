@@ -1,0 +1,82 @@
+<!-- 首页 v4 — Organic 自然风 -->
+<view class="page-container">
+  <!-- 顶部猫咪 + 标语 -->
+  <view class="hero-top">
+    <text class="hero-cat">🐱</text>
+    <text class="hero-slogan">人是铁，饭是钢，一顿不吃饿得慌~喵🐱</text>
+  </view>
+
+  <!-- 核心 CTA 按钮 -->
+  <view class="hero-section">
+    <button class="btn-mega hero-btn" bindtap="onPickDish">
+      <text>今天吃什么 🐾</text>
+    </button>
+    <text class="hero-hint">点击按钮，让猫咪帮你选一道菜~</text>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <text class="search-icon">🔍</text>
+    <input placeholder="搜索菜名..." bindinput="onSearch" bindconfirm="onSearchConfirm" value="{{keyword}}" confirm-type="search" />
+  </view>
+
+  <!-- 分类标签 -->
+  <scroll-view class="category-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="tag {{activeCategory === '' ? 'active' : ''}}" bindtap="onCategoryTap" data-key="">
+      全部
+    </view>
+    <view
+      wx:for="{{categories}}"
+      wx:key="key"
+      class="tag {{activeCategory === item.key ? 'active' : ''}}"
+      bindtap="onCategoryTap"
+      data-key="{{item.key}}"
+    >
+      {{item.icon}} {{item.label}}
+    </view>
+  </scroll-view>
+
+  <!-- 今日推荐 -->
+  <view wx:if="{{randomDish}}" class="recommend-section">
+    <view class="section-header">
+      <text class="section-badge">🐱 猫咪推荐</text>
+    </view>
+    <view class="card recommend-card" bindtap="onViewDetail" data-dish="{{randomDish}}">
+      <image class="recommend-img" src="{{randomDish.image || ''}}" mode="aspectFill" wx:if="{{randomDish.image}}" />
+      <view class="recommend-img placeholder" wx:else>
+        <text class="placeholder-icon">🍽️</text>
+      </view>
+      <view class="recommend-info">
+        <text class="recommend-name">{{randomDish.name}}</text>
+        <text
+          class="recommend-category"
+          style="background:{{categoryBgColor}};color:{{categoryColor}};"
+        >{{categoryLabel}}</text>
+      </view>
+      <view class="recommend-actions">
+        <button class="btn-outline btn-retry" catchtap="onPickDish">
+          <text>🔄 换一个</text>
+        </button>
+        <button class="btn-primary btn-confirm" catchtap="onAddToMenu">
+          <text>🐾 就它了！</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-actions">
+    <navigator url="/pages/menu/menu" class="card quick-card">
+      <text class="quick-icon">📋</text>
+      <text class="quick-text">今日菜单</text>
+    </navigator>
+    <navigator url="/pages/fridge/fridge" class="card quick-card">
+      <text class="quick-icon">🧊</text>
+      <text class="quick-text">冰箱管理</text>
+    </navigator>
+    <navigator url="/pages/dishes/dishes" class="card quick-card">
+      <text class="quick-icon">📖</text>
+      <text class="quick-text">全部菜品</text>
+    </navigator>
+  </view>
+</view>

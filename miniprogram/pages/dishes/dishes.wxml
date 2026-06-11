@@ -1,0 +1,77 @@
+<!-- 全部菜品页 v4 — Organic 自然风 -->
+<view class="page-container">
+  <!-- 分类标签 -->
+  <scroll-view class="category-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view
+      wx:for="{{categories}}"
+      wx:key="key"
+      class="tag {{activeCategory === item.key ? 'active' : ''}}"
+      bindtap="onCategoryTap"
+      data-key="{{item.key}}"
+    >
+      {{item.icon}} {{item.label}}
+    </view>
+  </scroll-view>
+
+  <!-- 菜品网格 — 内联卡片（避免大量组件实例超时） -->
+  <view wx:if="{{dishes.length > 0}}" class="dish-grid">
+    <view
+      wx:for="{{dishes}}"
+      wx:key="_id"
+      class="card dish-card-item"
+      bindtap="onDishTap"
+      data-index="{{index}}"
+    >
+      <image class="dish-img" src="{{item.image || ''}}" mode="aspectFill" wx:if="{{item.image}}" />
+      <view class="dish-img-placeholder" wx:else>
+        <text class="dish-emoji">🍽️</text>
+      </view>
+      <view class="dish-body">
+        <text class="dish-name">{{item.name}}</text>
+        <view class="dish-bottom-row">
+          <text
+            class="dish-category-tag"
+            style="background:{{item.tagBgColor}};color:{{item.tagColor}};"
+          >{{item.categoryIcon}} {{item.categoryLabel}}</text>
+          <text class="dish-heart">🤍</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <cat-empty wx:else
+    text="还没有菜品哦~"
+    subtext="点击下方按钮一键导入50道家常菜"
+    buttonText="🐾 导入50道家常菜"
+    buttonLoading="{{importing}}"
+    bind:buttontap="onImportDishes"
+  />
+
+  <!-- FAB 悬浮按钮 -->
+  <view class="fab" bindtap="onAddDish">
+    <text class="fab-text">+</text>
+  </view>
+</view>
+
+<!-- 菜品详情弹窗 -->
+<view class="modal-mask {{showDetail ? 'show' : ''}}" catchtap="onCloseDetail">
+  <view class="modal-content" catchtap="">
+    <image class="modal-img" src="{{detailDish.image || ''}}" mode="aspectFill" wx:if="{{detailDish.image}}" />
+    <view class="modal-img-placeholder" wx:else>
+      <text class="modal-emoji">🍽️</text>
+    </view>
+    <view class="modal-body">
+      <text class="modal-name">{{detailDish.name}}</text>
+      <text
+        class="modal-category"
+        style="background:{{detailCategoryBg}};color:{{detailCategoryColor}};"
+      >{{detailDish.categoryIcon}} {{detailDish.categoryLabel}}</text>
+      <view wx:if="{{detailDish.link}}" class="modal-link-row">
+        <navigator url="{{detailDish.link}}" class="modal-link" target="miniProgram">📖 查看教程 →</navigator>
+      </view>
+      <button class="btn-primary-sm modal-btn" bindtap="onAddToMenu">🐾 加入今日菜单</button>
+    </view>
+    <view class="modal-close" bindtap="onCloseDetail">✕</view>
+  </view>
+</view>

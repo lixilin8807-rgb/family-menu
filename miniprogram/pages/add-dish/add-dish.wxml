@@ -1,0 +1,42 @@
+<!-- 添加菜品页 v3 (DESIGN.md) -->
+<view class="page-container">
+  <view class="form-group">
+    <text class="form-label">菜名 <text class="required">*</text></text>
+    <input class="form-input" placeholder="输入菜品名称" bindinput="onInput" data-field="name" value="{{name}}" maxlength="20" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">分类 <text class="required">*</text></text>
+    <view class="category-picker">
+      <view
+        wx:for="{{categories}}"
+        wx:key="key"
+        class="tag {{selectedCategory === item.key ? 'active' : ''}}"
+        bindtap="onCategorySelect"
+        data-key="{{item.key}}"
+      >
+        {{item.icon}} {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">菜品图片</text>
+    <view class="image-upload" bindtap="onChooseImage">
+      <image wx:if="{{imagePath}}" class="preview-img" src="{{imagePath}}" mode="aspectFill" />
+      <view wx:else class="upload-placeholder">
+        <text class="upload-icon">📷</text>
+        <text class="upload-text">点击上传图片</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">教程链接</text>
+    <input class="form-input" placeholder="粘贴做菜教程链接（选填）" bindinput="onInput" data-field="link" value="{{link}}" />
+  </view>
+
+  <button class="btn-primary submit-btn" bindtap="onSubmit" disabled="{{submitting}}">
+    {{submitting ? '提交中...' : '添加菜品'}}
+  </button>
+</view>

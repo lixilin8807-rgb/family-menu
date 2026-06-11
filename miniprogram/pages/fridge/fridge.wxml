@@ -1,0 +1,53 @@
+<!-- 冰箱管理页 v2 -->
+<view class="page-container">
+  <!-- 添加食材卡片 -->
+  <view class="card add-section">
+    <text class="section-title">➕ 添加食材</text>
+    <view class="add-form">
+      <input class="form-input add-name" placeholder="食材名称" bindinput="onInput" data-field="newName" value="{{newName}}" />
+      <view class="date-row">
+        <picker mode="date" bindchange="onPurchaseDateChange" value="{{newPurchaseDate}}">
+          <view class="form-input date-picker {{newPurchaseDate ? '' : 'placeholder'}}">
+            📅 {{newPurchaseDate || '购买日期'}}
+          </view>
+        </picker>
+        <picker mode="date" bindchange="onExpiryDateChange" value="{{newExpiryDate}}">
+          <view class="form-input date-picker {{newExpiryDate ? '' : 'placeholder'}}">
+            ⏰ {{newExpiryDate || '保质期至'}}
+          </view>
+        </picker>
+      </view>
+      <button class="btn-primary add-btn" bindtap="onAddItem">添加</button>
+    </view>
+  </view>
+
+  <!-- 食材列表 -->
+  <text class="section-title list-title">📦 现有食材</text>
+
+  <view wx:if="{{items.length > 0}}" class="fridge-list">
+    <view
+      wx:for="{{items}}"
+      wx:key="_id"
+      class="card fridge-item"
+      bindlongpress="onDeleteItem"
+      data-id="{{item._id}}"
+      data-name="{{item.name}}"
+    >
+      <text class="fridge-icon">{{item.icon}}</text>
+      <view class="fridge-info">
+        <text class="fridge-name">{{item.name}}</text>
+        <text class="fridge-date" wx:if="{{item.purchaseDate}}">购买：{{item.purchaseDate}}</text>
+        <text class="fridge-date">保质期至：{{item.expiryDate}}</text>
+      </view>
+      <text class="fridge-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <cat-empty wx:else text="冰箱还是空的哦~" subtext="把家里的食材记下来吧！" />
+
+  <!-- 操作提示 -->
+  <view wx:if="{{items.length > 0}}" class="tip">
+    💡 长按食材可以删除哦
+  </view>
+</view>

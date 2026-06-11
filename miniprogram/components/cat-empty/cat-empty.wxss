@@ -1,0 +1,42 @@
+/* ===== 空状态猫咪组件 v4 — Organic 呼吸动画 ===== */
+
+.cat-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 32rpx;
+}
+
+.cat-art {
+  margin-bottom: 24rpx;
+}
+
+.cat-emoji {
+  font-size: 120rpx;
+  display: block;
+  animation: cat-breathe 4s ease-in-out infinite;
+}
+
+.cat-image {
+  width: 200rpx;
+  height: 200rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: var(--text-secondary);
+  margin-bottom: 12rpx;
+}
+
+.empty-subtext {
+  font-size: 24rpx;
+  color: var(--text-hint);
+}
+
+/* 操作按钮 */
+.empty-btn {
+  margin-top: 36rpx;
+  padding: 0 48rpx;
+  width: auto;
+}

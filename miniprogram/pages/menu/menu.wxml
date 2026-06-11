@@ -1,0 +1,107 @@
+<!-- 今日菜单页 v2 - 日历 + 留言 -->
+<view class="page-container">
+  <!-- 日期选择器 -->
+  <view class="date-picker-capsule">
+    <text class="date-arrow" bindtap="onPrevDay">◀</text>
+    <view class="date-center">
+      <text class="date-text">{{displayDate}}</text>
+      <text class="date-weekday">{{weekday}}</text>
+    </view>
+    <text class="date-arrow" bindtap="onNextDay">▶</text>
+  </view>
+
+  <!-- 菜品列表 -->
+  <view wx:if="{{menuList.length > 0}}" class="menu-list">
+    <view
+      wx:for="{{menuList}}"
+      wx:key="_id"
+      class="card menu-item"
+      bindlongpress="onLongPress"
+      data-id="{{item._id}}"
+      data-dishid="{{item.dishId}}"
+      data-name="{{item.dishName}}"
+    >
+      <!-- 菜品信息行（点击查看详情） -->
+      <view class="menu-top-row" bindtap="onTapDish" data-id="{{item._id}}" data-dishid="{{item.dishId}}" data-name="{{item.dishName}}">
+        <image class="menu-img" src="{{item.dishImage || ''}}" mode="aspectFill" wx:if="{{item.dishImage}}" />
+        <view class="menu-img-placeholder" wx:else>
+          <text class="menu-emoji">🍽️</text>
+        </view>
+        <view class="menu-info">
+          <text class="menu-name">{{item.dishName}}</text>
+          <text class="menu-category" wx:if="{{item.dishCategory}}">{{item.dishCategory}}</text>
+        </view>
+        <text class="menu-index">{{index + 1}}</text>
+      </view>
+
+      <!-- 留言区 -->
+      <view class="comments-section">
+        <!-- 已有留言 -->
+        <view wx:if="{{item.comments && item.comments.length > 0}}" class="comments-list">
+          <view wx:for="{{item.comments}}" wx:for-item="comment" wx:key="createTime" class="comment-bubble">
+            <text class="comment-author">{{comment.nickName}}：</text>
+            <text class="comment-text">{{comment.text}}</text>
+          </view>
+        </view>
+
+        <!-- 添加留言输入 -->
+        <view class="comment-input-row">
+          <input
+            class="comment-input"
+            placeholder="添加留言..."
+            bindinput="onCommentInput"
+            data-id="{{item._id}}"
+            value="{{commentInputs[item._id] || ''}}"
+            confirm-type="send"
+            bindconfirm="onSendComment"
+          />
+          <text class="comment-send" catchtap="onSendComment" data-id="{{item._id}}">发送</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <cat-empty wx:else text="{{isToday ? '今天还没点菜哦~' : '这天没有菜单记录'}}" subtext="{{isToday ? '快去首页让猫咪帮你选菜吧！' : ''}}">
+    <navigator wx:if="{{isToday}}" url="/pages/index/index" class="btn-primary-sm go-btn">🐾 去选菜</navigator>
+  </cat-empty>
+
+  <!-- 操作提示 -->
+  <view wx:if="{{menuList.length > 0}}" class="tip">
+    💡 点击详情 | 长按删除
+  </view>
+</view>
+
+<!-- 菜品详情弹窗 -->
+<view class="modal-mask {{showDetail ? 'show' : ''}}" catchtap="onCloseDetail">
+  <view class="modal-content" catchtap="">
+    <image class="modal-img" src="{{detailDish.image || ''}}" mode="aspectFill" wx:if="{{detailDish.image}}" />
+    <view class="modal-img-placeholder" wx:else>
+      <text class="modal-emoji">🍽️</text>
+    </view>
+    <view class="modal-body">
+      <text class="modal-name">{{detailDish.name}}</text>
+
+      <!-- 已有链接则显示 -->
+      <navigator wx:if="{{detailDish.link}}" url="{{detailDish.link}}" class="modal-link" target="miniProgram">
+        📖 查看教程 →
+      </navigator>
+
+      <!-- 编辑链接区域 -->
+      <view wx:if="{{editingLink}}" class="edit-link-section">
+        <input class="link-input" placeholder="粘贴做菜教程链接" bindinput="onLinkInput" value="{{editLinkValue}}" />
+        <view class="link-actions">
+          <button class="btn-cancel" catchtap="onCancelEdit">取消</button>
+          <button class="btn-save" catchtap="onSaveLink">保存链接</button>
+        </view>
+      </view>
+
+      <button wx:if="{{!editingLink}}" class="btn-secondary edit-btn" catchtap="onEditLink">
+        {{detailDish.link ? '✏️ 修改教程链接' : '📖 添加教程链接'}}
+      </button>
+
+      <button class="btn-primary-sm modal-btn" bindtap="onAddToMenu">🐾 加入今日菜单</button>
+    </view>
+    <view class="modal-close" bindtap="onCloseDetail">✕</view>
+  </view>
+</view>

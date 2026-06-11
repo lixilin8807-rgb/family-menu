@@ -1,0 +1,17 @@
+<!-- 自定义 TabBar v3 — 带棕色三角指示器 -->
+<view class="tab-bar">
+  <view
+    wx:for="{{list}}"
+    wx:key="index"
+    class="tab-item"
+    data-index="{{index}}"
+    bindtap="switchTab"
+  >
+    <!-- 选中三角指示器 -->
+    <view class="tab-indicator {{selected === index ? 'active' : ''}}"></view>
+    <!-- 图标 -->
+    <text class="tab-icon">{{item.icon}}</text>
+    <!-- 文字 -->
+    <text class="tab-text {{selected === index ? 'active' : ''}}">{{item.text}}</text>
+  </view>
+</view>
