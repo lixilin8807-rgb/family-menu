@@ -1,5 +1,5 @@
 const { getToday } = require('../../utils/constants');
-const { getMenuByDate, removeFromMenu, addToMenu, addComment, updateDishLink } = require('../../utils/db');
+const { getMenuByDate, removeFromMenu, addToMenu, addComment, updateDishLink, getDishById } = require('../../utils/db');
 
 Page({
   data: {
@@ -114,15 +114,16 @@ Page({
     }
   },
 
-  // 点击菜品 → 获取详情并展示弹窗
+  // 点击菜品 → 获取详情并展示弹窗（v2：带 familyId 过滤）
   async onTapDish(e) {
     const { id, dishid, name } = e.currentTarget.dataset;
     try {
-      const db = wx.cloud.database();
-      const res = await db.collection('dishes').doc(dishid).get();
-      const dish = res.data;
+      const app = getApp();
+      const familyId = app.getFamilyId();
+      const { getCategory } = require('../../utils/constants');
+      // 优先走 db 封装（含 familyId 过滤），无家庭组时走直查
+      const dish = await getDishById(dishid, familyId);
       if (dish) {
-        const { getCategory } = require('../../utils/constants');
         const cat = getCategory(dish.category);
         this.setData({
           showDetail: true,
@@ -134,6 +135,9 @@ Page({
           editingLink: false,
           editLinkValue: ''
         });
+      } else {
+        // 菜品不属于当前家庭组或不存在
+        wx.showToast({ title: '菜品不存在或无权查看', icon: 'none' });
       }
     } catch (err) {
       console.error('获取菜品详情失败:', err);

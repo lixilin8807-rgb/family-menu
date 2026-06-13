@@ -22,16 +22,21 @@ function buildFamilyCondition(familyId) {
 
 function getDishes({ category, keyword, familyId, skip = 0, limit = 20 } = {}) {
   let query = db.collection('dishes');
-  if (familyId) query = query.where(buildFamilyCondition(familyId));
-  if (category) query = query.where({ category });
-  if (keyword) query = query.where({ name: db.RegExp({ regexp: keyword, options: 'i' }) });
+  // 合并所有条件为一次 where 调用，避免链式 where 覆盖问题
+  const conditions = [];
+  if (familyId) conditions.push(buildFamilyCondition(familyId));
+  if (category) conditions.push({ category });
+  if (keyword) conditions.push({ name: db.RegExp({ regexp: keyword, options: 'i' }) });
+  if (conditions.length > 0) query = query.where(_.and(conditions));
   return query.skip(skip).limit(limit).orderBy('createTime', 'desc').get().then(r => r.data);
 }
 
 async function getRandomDish(category, familyId) {
   let query = db.collection('dishes');
-  if (familyId) query = query.where(buildFamilyCondition(familyId));
-  if (category) query = query.where({ category });
+  const conditions = [];
+  if (familyId) conditions.push(buildFamilyCondition(familyId));
+  if (category) conditions.push({ category });
+  if (conditions.length > 0) query = query.where(_.and(conditions));
   const countRes = await query.count();
   if (countRes.total === 0) return null;
   const rand = Math.floor(Math.random() * countRes.total);
@@ -61,12 +66,22 @@ async function uploadDishImage(filePath) {
   return u.fileID;
 }
 
+/** 按 ID 获取单个菜品（带 familyId 过滤） */
+function getDishById(dishId, familyId) {
+  if (!familyId) return db.collection('dishes').doc(dishId).get().then(r => r.data);
+  return db.collection('dishes').where(_.and([
+    { _id: dishId },
+    buildFamilyCondition(familyId)
+  ])).get().then(r => r.data[0] || null);
+}
+
 // ==================== 菜单 ====================
 
 function getMenuByDate(date, familyId) {
   let query = db.collection('daily_menu');
-  query = query.where({ date: date || getToday() });
-  if (familyId) query = query.where(buildFamilyCondition(familyId));
+  const conditions = [{ date: date || getToday() }];
+  if (familyId) conditions.push(buildFamilyCondition(familyId));
+  query = query.where(_.and(conditions));
   return query.orderBy('createTime', 'desc').get().then(r => r.data);
 }
 
@@ -135,7 +150,7 @@ function getFamilyInfo(familyId) {
 }
 
 module.exports = {
-  getDishes, getRandomDish, addDish, uploadDishImage, updateDishLink,
+  getDishes, getRandomDish, getDishById, addDish, uploadDishImage, updateDishLink,
   getTodayMenu, getMenuByDate, addToMenu, removeFromMenu, addComment,
   getFridgeItems, addFridgeItem, removeFridgeItem,
   callCreateFamily, callJoinFamily, getFamilyInfo
